@@ -32,4 +32,6 @@ RSVP_SHEETS_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
 
 Send a sample RSVP from a signed-out browser and confirm its rows in the spreadsheet before sharing the invitation. Each person gets one row, grouped with the other guests in the response by a common ID. Retrying an unconfirmed response from the same review uses the same ID to avoid duplicate rows.
 
+After a confirmed submission, the site stores a receipt flag in the browser. The form shows confirmation on later visits from the same browser profile. Guest names and dietary preferences stay in Google Sheets.
+
 If the web app receives the request but fails to save it, check **Project Settings → Script properties** for `RSVP_SPREADSHEET_ID`. Run `configureRsvp` again from the Apps Script project attached to the destination spreadsheet to verify access and prepare the response tab. Script property changes apply to the existing deployment. To apply changes to the script itself, edit the existing deployment and select a new version to keep the `/exec` URL. [Script properties](https://developers.google.com/apps-script/guides/properties) · [Updating a deployment](https://developers.google.com/apps-script/concepts/deployments#edit_a_versioned_deployment)

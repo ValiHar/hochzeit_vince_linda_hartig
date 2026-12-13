@@ -17,6 +17,23 @@ type ResponsePreview = {
 };
 
 const dietaryOptions = ["Keine besonderen Wünsche", "Vegetarisch", "Vegan"];
+const receiptKey = "hochzeit-vince-linda-hartig:rsvp-received";
+
+function readReceipt() {
+  try {
+    return window.localStorage.getItem(receiptKey) === "yes";
+  } catch {
+    return false;
+  }
+}
+
+function saveReceipt() {
+  try {
+    window.localStorage.setItem(receiptKey, "yes");
+  } catch {
+    // The response is still confirmed when the browser blocks storage.
+  }
+}
 
 export function RsvpForm({ endpoint }: { endpoint?: string }) {
   const formId = useId();
@@ -24,13 +41,28 @@ export function RsvpForm({ endpoint }: { endpoint?: string }) {
   const [guests, setGuests] = useState<Guest[]>([{ id: 0, name: "", diet: "" }]);
   const [preview, setPreview] = useState<ResponsePreview | null>(null);
   const [formReady, setFormReady] = useState(false);
+  const [hasReceipt, setHasReceipt] = useState(false);
   const [delivery, setDelivery] = useState<"ready" | "sending" | "sent" | "error">("ready");
   const nextId = useRef(1);
   const focusGuest = useRef<number | null>(null);
   const addButton = useRef<HTMLButtonElement>(null);
   const previewHeading = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => setFormReady(true), []);
+  useEffect(() => {
+    setFormReady(true);
+    if (!endpoint) return;
+
+    setHasReceipt(readReceipt());
+
+    function syncReceipt(event: StorageEvent) {
+      if (event.key === receiptKey || event.key === null) {
+        setHasReceipt(readReceipt());
+      }
+    }
+
+    window.addEventListener("storage", syncReceipt);
+    return () => window.removeEventListener("storage", syncReceipt);
+  }, [endpoint]);
 
   useEffect(() => {
     if (preview) {
@@ -73,17 +105,23 @@ export function RsvpForm({ endpoint }: { endpoint?: string }) {
   }
 
   async function sendResponse() {
-    if (!endpoint || !preview?.requestId || delivery === "sending" || delivery === "sent") return;
+    const requestId = preview?.requestId;
+    if (!endpoint || !preview || !requestId || delivery === "sending" || delivery === "sent") return;
 
-    setDelivery("sending");
-    try {
+    const submitOnce = async () => {
+      if (readReceipt()) {
+        setHasReceipt(true);
+        setDelivery("ready");
+        return;
+      }
+
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
         credentials: "omit",
         signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
-          id: preview.requestId,
+          id: requestId,
           attendance: preview.attendance,
           guests: preview.guests.map(({ name, diet }) => ({
             name,
@@ -92,15 +130,36 @@ export function RsvpForm({ endpoint }: { endpoint?: string }) {
         }),
       });
       const receipt: { ok?: boolean; id?: string } | null = response.ok ? await response.json() : null;
-      if (receipt?.ok !== true || receipt.id !== preview.requestId) {
+      if (receipt?.ok !== true || receipt.id !== requestId) {
         setDelivery("error");
         return;
       }
 
+      saveReceipt();
       setDelivery("sent");
+    };
+
+    setDelivery("sending");
+    try {
+      if (navigator.locks) {
+        await navigator.locks.request(receiptKey, submitOnce);
+      } else {
+        await submitOnce();
+      }
     } catch {
       setDelivery("error");
     }
+  }
+
+  if (endpoint && hasReceipt) {
+    return (
+      <div className="response-card">
+        <h3 className="font-display text-4xl">Rückmeldung erhalten</h3>
+        <p role="status" className="mt-3 text-sm text-muted">
+          Eure Rückmeldung wurde in diesem Browser bereits gesendet. Für Änderungen meldet euch bitte direkt bei Linda und Vince.
+        </p>
+      </div>
+    );
   }
 
   if (preview) {
