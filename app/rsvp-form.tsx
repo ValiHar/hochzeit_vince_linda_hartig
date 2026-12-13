@@ -156,7 +156,7 @@ export function RsvpForm({ endpoint }: { endpoint?: string }) {
       <div className="response-card">
         <h3 className="font-display text-4xl">Rückmeldung erhalten</h3>
         <p role="status" className="mt-3 text-sm text-muted">
-          Eure Rückmeldung wurde in diesem Browser bereits gesendet. Für Änderungen meldet euch bitte direkt bei Linda und Vince.
+          Eure Rückmeldung wurde in diesem Browser bereits gesendet. Für Änderungen meldet euch bitte direkt bei Linda und Vincent.
         </p>
       </div>
     );
@@ -306,7 +306,7 @@ export function RsvpForm({ endpoint }: { endpoint?: string }) {
           Rückmeldung ansehen
         </button>
         <p className="text-xs text-muted">
-          {endpoint ? "Beim Absenden werden die Angaben für Linda und Vince in Google Sheets gespeichert." : "Die Angaben bleiben auf dieser Seite."}
+          {endpoint ? "Beim Absenden werden die Angaben für Linda und Vincent in Google Sheets gespeichert." : "Die Angaben bleiben auf dieser Seite."}
         </p>
       </div>
       <noscript>

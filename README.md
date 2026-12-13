@@ -1,4 +1,4 @@
-# Linda & Vince wedding website
+# Linda & Vincent wedding website
 
 The German-language invitation prototype uses the Next.js App Router, TypeScript, Tailwind CSS, and GSAP.
 

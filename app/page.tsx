@@ -1,7 +1,5 @@
 import { Invitation } from "./invitation";
-import bouquet from "./images/bouquet.webp";
 import ceremony from "./images/ceremony.webp";
-import dinner from "./images/dinner.webp";
 import dance from "./images/dance.webp";
 import mara from "./images/mara.webp";
 import nele from "./images/nele.webp";
@@ -15,10 +13,12 @@ import { RsvpForm } from "./rsvp-form";
 const saturday = {
   day: "Samstag",
   events: [
-    { time: "15:00", title: "Ankommen", detail: "Zeit zum Hallo sagen und zum ersten Anstoßen." },
-    { time: "16:00", title: "Trauung", detail: "Wir geben uns das Ja-Wort." },
-    { time: "18:00", title: "Abendessen", detail: "Wir essen gemeinsam und nehmen uns Zeit für eure Reden." },
-    { time: "20:30", title: "Tanz & Feier", detail: "Wir eröffnen die Tanzfläche." },
+    { time: "15:00", title: "Ankommen", detail: "Holt euch ein kühles Getränk und lernt die anderen Gäste kennen. Nehmt kurz vor vier zur Trauung Platz." },
+    { time: "16:00", title: "Trauung", detail: "Wir geben uns das Ja-Wort. Lasst die Handys für diesen Moment gerne in der Tasche." },
+    { time: "16:45", title: "Empfang", detail: "Wir stoßen mit euch an! Danach versammeln wir uns für ein gemeinsames Foto." },
+    { time: "18:00", title: "Abendessen", detail: "Zwischen den Gängen ist Zeit für eure Reden. Meldet euch dafür vorab bei unserem Hochzeitsteam." },
+    { time: "20:30", title: "Eröffnungstanz", detail: "Den ersten Tanz übernehmen wir, beim zweiten freuen wir uns auf euch alle." },
+    { time: "22:00", title: "Hochzeitstorte", detail: "Wir schneiden die Torte an. Danach geht’s zurück auf die Tanzfläche." },
   ],
 };
 
@@ -33,11 +33,41 @@ const weddingParty = [
   {
     role: "Groomsmen",
     people: [
-      { name: "Jonas", photo: jonas, introduction: "Steht Vince vor und während der Trauung zur Seite." },
+      { name: "Jonas", photo: jonas, introduction: "Steht Vincent vor und während der Trauung zur Seite." },
       { name: "Paul", photo: paul, introduction: "Hilft den Gästen, sich am Hochzeitstag zurechtzufinden." },
     ],
   },
 ];
+
+function Venue() {
+  return (
+    <section id="ort" className="bg-parchment" aria-labelledby="venue-title">
+      <div className="section-shell section-space split-section">
+        <div>
+          <p className="section-label text-rust mb-5">Beispielort · Berlin</p>
+          <h2 id="venue-title" className="section-title">Schloss Charlottenburg</h2>
+          <address className="mt-6 not-italic leading-relaxed">
+            Spandauer Damm 10–22<br />14059 Berlin
+          </address>
+          <h3 className="section-label mt-9 mb-2">Anreise</h3>
+          <p className="max-w-[35ch] leading-relaxed text-muted">
+            Nehmt den Bus M45 oder 309 bis zur Haltestelle Schloss Charlottenburg.
+            Wir treffen uns um 15 Uhr vor dem Haupteingang.
+          </p>
+          <a className="text-action mt-6" href="https://www.google.com/maps/dir/?api=1&destination=Schloss+Charlottenburg+Berlin">
+            Route planen <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <iframe
+          title="Karte zum Beispielort Schloss Charlottenburg in Berlin"
+          className="venue-map"
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=13.282%2C52.515%2C13.309%2C52.526&layer=mapnik&marker=52.5206%2C13.2957"
+        />
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   const previewProgramme = process.env.NODE_ENV === "development" && process.env.WEDDING_PREVIEW
@@ -57,94 +87,56 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#inhalt">Zum Inhalt</a>
-      <header id="start" className="border-b border-rule">
-        <div className="page-shell flex min-h-17 items-center justify-between gap-3 sm:min-h-20">
-          <a aria-label="Linda und Vince, Start" href="#start" className="wordmark shrink-0">
-            L <em>&amp;</em> V
-          </a>
-          <nav aria-label="Hauptnavigation" className="flex items-center gap-3 text-xs font-medium sm:gap-8 sm:text-sm">
-            <a className="nav-link" href="#ablauf">Ablauf</a>
+      <header id="start">
+        <div className="page-shell flex items-center justify-between">
+          <a href="#start" className="wordmark">Linda <em>&amp;</em> Vincent</a>
+          <nav aria-label="Hauptnavigation" className="flex items-center gap-8 text-sm font-medium">
+            <a className="nav-link" href="#ablauf">Programm</a>
+            <a className="nav-link" href="#ort">Anreise</a>
             <a className="nav-link" href="#hochzeitsteam">Hochzeitsteam</a>
-            <a className="button-outline nav-response" href="#rueckmeldung">Rückmeldung</a>
+            <a className="nav-link" href="#rueckmeldung">Rückmeldung</a>
           </nav>
         </div>
       </header>
 
       <Invitation>
-        <section className="page-shell hero" aria-labelledby="welcome-title">
-          <div className="hero-copy">
-            <p className="section-label welcome-label text-rust">Wir heiraten</p>
-            <h1 id="welcome-title" className="hero-title font-display" aria-label="Linda und Vince">
-              <span className="block">Linda</span>
-              <span className="block"><em className="text-rust">&amp;</em> <span className="relative inline-block">Vince
-                <svg className="flourish" viewBox="0 0 260 30" aria-hidden="true">
-                  <path pathLength="1" d="M3 22 Q108 -3 254 9 Q183 10 126 23" />
-                </svg>
-              </span></span>
-            </h1>
-            <p className="max-w-[35ch] leading-relaxed text-muted">
-              Schön, dass ihr diesen Tag mit uns feiert. Hier findet ihr den Ablauf und könnt uns sagen, wer dabei ist.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
-              <a className="button-primary" href="#rueckmeldung">
-                Rückmeldung geben <span aria-hidden="true">→</span>
-              </a>
-              <a className="text-action" href="#ablauf">Zum Ablauf <span aria-hidden="true">↓</span></a>
-            </div>
+        <section className="hero bg-garden text-ivory" aria-labelledby="welcome-title">
+          <div className="hero-photo">
+            <Image src={garden} alt="Ein Brautpaar geht Hand in Hand durch einen Garten." fill preload className="object-cover" sizes="100vw" />
+            <FallingLeaves />
           </div>
-          <div className="album">
-            <div className="hero-photo relative overflow-hidden bg-garden">
-              <Image
-                src={garden}
-                alt="Ein Brautpaar geht Hand in Hand durch einen Garten."
-                className="object-cover"
-                fill
-                preload
-                sizes="(min-width: 760px) 57vw, 100vw"
-              />
-              <FallingLeaves />
-            </div>
-            <div className="print">
-              <div className="print-frame">
-                <Image src={bouquet} alt="" />
-              </div>
-            </div>
-            <svg viewBox="0 0 120 120" className="seal" aria-hidden="true">
-              <defs>
-                <path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0" />
-              </defs>
-              <text fill="currentColor">
-                <textPath href="#ring" textLength="269">LINDA &amp; VINCE ✦ LINDA &amp; VINCE ✦ </textPath>
-              </text>
-              <path className="heart" d="M61 84C52 72 26 58 38 44Q48 34 60 54C71 27 93 39 83 58Q79 67 58 87" />
-            </svg>
+          <div className="hero-copy page-shell">
+            <p className="section-label">Wir heiraten</p>
+            <h1 id="welcome-title" className="hero-title font-display" aria-label="Linda und Vincent">
+              <span className="block">Linda</span>
+              <span className="block"><em>&amp;</em> Vincent</span>
+            </h1>
+            <p className="max-w-[32ch] leading-relaxed">Wir freuen uns darauf, diesen Tag mit euch zu feiern.</p>
+            <a href="#ablauf" className="mt-8 inline-flex items-center gap-4 text-sm">
+              Zum Programm <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </section>
 
-        <section id="ablauf" className="border-t border-rule bg-parchment" aria-labelledby="schedule-title">
-          <div className="section-shell split-section section-space">
-            <div>
-              <h2 id="schedule-title" className="section-title">Der Ablauf</h2>
-              <p className="mt-4 max-w-[25ch] text-sm leading-relaxed text-muted">
-                Die Zeiten sind Beispiele und werden noch bestätigt.
-              </p>
-              <div className="detail-pair" aria-hidden="true">
-                <Image src={ceremony} alt="" />
-                <Image src={dinner} alt="" />
-              </div>
-            </div>
+        <section id="ablauf" className="bg-paper" aria-labelledby="schedule-title">
+          <div className="schedule-photo">
+            <Image src={ceremony} alt="" fill sizes="(min-width: 880px) 40vw, 100vw" className="object-cover" />
+          </div>
+          <div className="schedule-copy">
+            <h2 id="schedule-title" className="section-title">Unser Programm</h2>
+            <p className="mt-4 mb-8 text-sm text-muted">Beispielprogramm · Die Zeiten stehen noch nicht fest.</p>
             <div className="space-y-9">
               {programme.map(({ day, events }) => (
                 <div key={day}>
                   <h3 className="section-label mb-3 text-rust">{day}</h3>
                   <ol className="divide-y divide-rule border-y border-rule">
                     {events.map((event) => (
-                      <li key={event.time} className="grid grid-cols-[4.1rem_1fr] items-baseline gap-4 py-4 sm:grid-cols-[5.5rem_1fr] sm:gap-6 sm:py-5">
+                      <li key={event.time} className="grid grid-cols-[4.1rem_1fr] items-baseline gap-3 py-3 sm:grid-cols-[4rem_1fr] sm:gap-5">
                         <time className="text-sm font-semibold tabular-nums text-rust sm:text-base" dateTime={event.time}>
                           {event.time}
                         </time>
                         <div>
-                          <p className="font-display text-[1.65rem] leading-tight sm:text-3xl">{event.title}</p>
+                          <p className="font-display text-[1.6rem] leading-tight">{event.title}</p>
                           <p className="mt-1 text-sm leading-relaxed text-muted">{event.detail}</p>
                         </div>
                       </li>
@@ -155,6 +147,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Venue />
 
         <section id="hochzeitsteam" className="bg-garden text-ivory" aria-labelledby="party-title">
           <div className="section-shell section-space">
@@ -190,7 +184,9 @@ export default function Home() {
               <p className="mt-4 max-w-[28ch] leading-relaxed text-muted">
                 Sagt uns, ob ihr dabei seid, wer mitkommt und ob ihr Essenswünsche habt.
               </p>
-              <Image className="dance" src={dance} alt="" />
+              <div className="dance">
+                <Image src={dance} alt="" />
+              </div>
             </div>
             <RsvpForm endpoint={rsvpEndpoint} />
           </div>
@@ -199,7 +195,7 @@ export default function Home() {
 
       <footer className="border-t border-rule">
         <div className="page-shell flex flex-wrap items-center justify-between gap-4 py-6">
-          <p className="wordmark">Linda <em>&amp;</em> Vince</p>
+          <p className="wordmark">Linda <em>&amp;</em> Vincent</p>
           <a className="text-action" href="#start">Nach oben <span aria-hidden="true">↑</span></a>
         </div>
       </footer>

@@ -18,7 +18,7 @@ const display = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Linda & Vince heiraten",
+  title: "Linda & Vincent heiraten",
   description: "Unsere Hochzeit. Hier findet ihr den Ablauf, unser Hochzeitsteam und die Rückmeldung.",
 };
 

@@ -26,10 +26,6 @@ html {
   }
 }
 
-section[id] {
-  scroll-margin-top: 1.25rem;
-}
-
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
@@ -92,74 +88,8 @@ section[id] {
   @apply border-ink/35 text-ink hover:border-ink hover:bg-ink hover:text-paper;
 }
 
-.nav-response {
-  @apply min-h-10 px-3 text-xs sm:px-5 sm:text-sm;
-}
-
 .text-action {
   @apply inline-flex min-h-9 items-center gap-1.5 font-medium text-sm underline decoration-rust/45 underline-offset-4 hover:text-rust hover:decoration-rust;
-}
-
-.hero {
-  display: grid;
-  align-items: stretch;
-  gap: clamp(2rem, 4.2vw, 5rem);
-  padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.75rem);
-}
-
-.hero-copy {
-  align-self: center;
-}
-
-.hero-title {
-  margin-block: 1.2rem 1.65rem;
-  font-size: clamp(4.6rem, 11vw, 7.3rem);
-  line-height: 0.82;
-  letter-spacing: -0.035em;
-}
-
-.hero-title em {
-  font-size: 0.79em;
-  letter-spacing: -0.07em;
-}
-
-.hero-photo {
-  width: 100%;
-  aspect-ratio: 1.04;
-  border-radius: 50% 50% 3px 3px / 51% 51% 3px 3px;
-}
-
-@media (max-width: 359px) {
-  header .page-shell, header nav {
-    gap: 0.45rem;
-  }
-
-  .nav-response {
-    padding-inline: 0.5rem;
-  }
-
-  header .wordmark {
-    font-size: 1.35rem;
-  }
-}
-
-@media (min-width: 760px) {
-  .hero {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    padding-block-start: clamp(1.75rem, 3.2vw, 3rem);
-  }
-
-  .hero-copy {
-    padding-inline-start: clamp(0rem, 3.1vw, 3.1rem);
-  }
-
-  .hero-title {
-    font-size: clamp(4.75rem, 9.3vw, 9.3rem);
-  }
-
-  .hero-photo {
-    min-height: 24rem;
-  }
 }
 
 .section-label {
@@ -227,141 +157,171 @@ section[id] {
   @apply text-muted;
 }
 
-.welcome-label {
-  display: flex;
+main > section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
   align-items: center;
-  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
 }
 
-.welcome-label::before {
+#start {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  color: var(--color-ivory);
+  padding-block: 1.65rem;
+}
+
+#start em, .hero em {
+  color: #efdbb9;
+}
+
+.hero {
+  background: #182318;
+  padding-block: 7rem 4rem;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0 0 0 19%;
+}
+
+.hero-photo::after {
   content: "";
-  width: 2.6rem;
-  height: 1px;
-  background: currentColor;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #182318, transparent 53%),
+              linear-gradient(#10180899, transparent 28%);
+}
+
+.hero-copy {
+  position: relative;
+  padding-left: 3vw;
 }
 
 .hero-title {
-  margin-bottom: max(2rem, 0.45em);
+  margin-block: 1.6rem 2rem;
+  font-size: min(10vw, 18svh, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
 }
 
-.flourish, .heart {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.hero-title em {
+  font-size: 0.76em;
 }
 
-.flourish {
-  position: absolute;
-  width: 105%;
-  top: 100%;
-  color: var(--color-rust);
-  stroke-dasharray: 1;
+#ablauf {
+  grid-template-columns: 39% minmax(0, 1fr);
 }
 
-.album {
+.schedule-copy {
+  padding: clamp(3rem, 6vh, 6rem) 6vw;
+  max-width: 55rem;
+}
+
+.schedule-photo, .dance {
   position: relative;
-  align-self: center;
-  margin: 0 2% 3% 7%;
-}
-
-.print {
-  position: absolute;
-  bottom: -2%;
-  left: -9%;
-  width: 33%;
-  rotate: -10deg;
-  background: #fffdf6;
-  padding: 1.3% 1.3% 4%;
-  box-shadow: 0 9px 22px #24140933;
   overflow: hidden;
 }
 
-.print-frame {
-  overflow: hidden;
-}
-
-.print img {
-  aspect-ratio: 1;
-  object-fit: cover;
-  filter: sepia(22%);
-}
-
-.seal {
-  position: absolute;
-  width: 24%;
-  right: 1%;
-  top: 4%;
-  border-radius: 50%;
-  color: var(--color-paper);
-  background: var(--color-rust);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  rotate: 12deg;
-}
-
-.detail-pair {
-  position: relative;
-  margin: 2.5rem 0 0 3%;
-  width: min(90%, 21rem);
-}
-
-.detail-pair img {
-  object-fit: cover;
-  width: 65%;
-  aspect-ratio: 0.85;
-  border-radius: 50%;
-  rotate: -8deg;
-}
-
-.detail-pair img + img {
-  position: absolute;
-  bottom: 1%;
-  right: 0;
-  width: 51%;
-  aspect-ratio: 1;
-  border: 6px solid var(--color-parchment);
-  border-radius: 50% 50% 0 0;
-  rotate: 9deg;
-}
-
-.portrait {
-  width: clamp(4rem, 7vw, 5.5rem);
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 30%;
-  border-radius: 50%;
-  filter: grayscale(1) sepia(35%);
+.schedule-photo {
+  align-self: stretch;
 }
 
 .dance {
-  margin: 2.5rem 0 0 2%;
-  width: min(90%, 21rem);
+  margin-top: 2rem;
+  aspect-ratio: 1.45;
   border-radius: 50%;
-  rotate: -6deg;
+}
+
+.schedule-photo img, .dance img {
+  position: absolute;
+  width: 100%;
+  height: 124% !important;
+  top: -12% !important;
+  object-fit: cover;
+}
+
+.venue-map {
+  width: 100%;
+  height: clamp(20rem, 65svh, 44rem);
+  filter: saturate(0.65);
+}
+
+#ort .split-section {
+  align-items: center;
+}
+
+.portrait {
+  width: clamp(4rem, 8vw, 7rem);
+  aspect-ratio: 0.85;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 50%;
+  filter: grayscale(1) sepia(25%);
 }
 
 @media (max-width: 879px) {
-  .detail-pair, .dance {
-    margin: 2rem auto 0;
-    width: min(65%, 15rem);
+  #ablauf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schedule-photo {
+    height: 34svh;
+  }
+
+  .dance {
+    width: min(75%, 18rem);
+  }
+
+  .venue-map {
+    height: 45svh;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .portrait, .print, .detail-pair img, .button-primary span {
-    transition: rotate 400ms, filter 400ms, scale 400ms, translate 400ms;
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  #start .page-shell {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
-  li:hover .portrait, .print:hover, .detail-pair img:hover {
-    rotate: 3deg;
-    scale: 1.07;
-    filter: none;
+  #start nav {
+    gap: clamp(0.6rem, 3vw, 1.5rem);
+    font-size: clamp(0.68rem, 3vw, 0.875rem);
   }
 
-  .button-primary:hover span {
-    translate: 4px;
+  .hero {
+    align-items: start;
+    text-align: center;
+    padding-block: max(8rem, 16svh) max(16rem, 43svh);
+  }
+
+  .hero-photo {
+    inset: auto 0 0;
+    height: 65%;
+  }
+
+  .hero-photo::after {
+    background: linear-gradient(#182318, #182318a8 24%, transparent 54%);
+  }
+
+  .hero-copy {
+    padding: 0;
+  }
+
+  .hero-copy p {
+    margin-inline: auto;
+  }
+
+  .hero-title {
+    font-size: min(17vw, 10svh);
+    margin-block: 1rem 1.3rem;
+  }
+
+  .hero-copy a {
+    margin-top: 1rem;
   }
 }
