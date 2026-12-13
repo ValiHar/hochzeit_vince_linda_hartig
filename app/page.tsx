@@ -1,3 +1,12 @@
+import { Invitation } from "./invitation";
+import bouquet from "./images/bouquet.webp";
+import ceremony from "./images/ceremony.webp";
+import dinner from "./images/dinner.webp";
+import dance from "./images/dance.webp";
+import mara from "./images/mara.webp";
+import nele from "./images/nele.webp";
+import jonas from "./images/jonas.webp";
+import paul from "./images/paul.webp";
 import Image from "next/image";
 import { FallingLeaves } from "./falling-leaves";
 import garden from "./images/wedding-garden.webp";
@@ -17,15 +26,15 @@ const weddingParty = [
   {
     role: "Brautjungfern",
     people: [
-      { name: "Mara", introduction: "Begleitet Linda auf dem Weg zur Trauung." },
-      { name: "Nele", introduction: "Hilft beim Ankommen und hat ein offenes Ohr für Fragen." },
+      { name: "Mara", photo: mara, introduction: "Begleitet Linda auf dem Weg zur Trauung." },
+      { name: "Nele", photo: nele, introduction: "Hilft beim Ankommen und hat ein offenes Ohr für Fragen." },
     ],
   },
   {
     role: "Groomsmen",
     people: [
-      { name: "Jonas", introduction: "Steht Vince vor und während der Trauung zur Seite." },
-      { name: "Paul", introduction: "Hilft den Gästen, sich am Hochzeitstag zurechtzufinden." },
+      { name: "Jonas", photo: jonas, introduction: "Steht Vince vor und während der Trauung zur Seite." },
+      { name: "Paul", photo: paul, introduction: "Hilft den Gästen, sich am Hochzeitstag zurechtzufinden." },
     ],
   },
 ];
@@ -61,13 +70,17 @@ export default function Home() {
         </div>
       </header>
 
-      <main id="inhalt" tabIndex={-1}>
+      <Invitation>
         <section className="page-shell hero" aria-labelledby="welcome-title">
           <div className="hero-copy">
-            <p className="section-label text-rust">Wir heiraten</p>
+            <p className="section-label welcome-label text-rust">Wir heiraten</p>
             <h1 id="welcome-title" className="hero-title font-display" aria-label="Linda und Vince">
               <span className="block">Linda</span>
-              <span className="block"><em className="text-rust">&amp;</em> Vince</span>
+              <span className="block"><em className="text-rust">&amp;</em> <span className="relative inline-block">Vince
+                <svg className="flourish" viewBox="0 0 260 30" aria-hidden="true">
+                  <path pathLength="1" d="M3 22 Q108 -3 254 9 Q183 10 126 23" />
+                </svg>
+              </span></span>
             </h1>
             <p className="max-w-[35ch] leading-relaxed text-muted">
               Schön, dass ihr diesen Tag mit uns feiert. Hier findet ihr den Ablauf und könnt uns sagen, wer dabei ist.
@@ -79,16 +92,32 @@ export default function Home() {
               <a className="text-action" href="#ablauf">Zum Ablauf <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div className="hero-photo relative overflow-hidden bg-garden">
-            <Image
-              src={garden}
-              alt="Ein Brautpaar geht Hand in Hand durch einen Garten."
-              className="object-cover"
-              fill
-              preload
-              sizes="(min-width: 760px) 57vw, 100vw"
-            />
-            <FallingLeaves />
+          <div className="album">
+            <div className="hero-photo relative overflow-hidden bg-garden">
+              <Image
+                src={garden}
+                alt="Ein Brautpaar geht Hand in Hand durch einen Garten."
+                className="object-cover"
+                fill
+                preload
+                sizes="(min-width: 760px) 57vw, 100vw"
+              />
+              <FallingLeaves />
+            </div>
+            <div className="print">
+              <div className="print-frame">
+                <Image src={bouquet} alt="" />
+              </div>
+            </div>
+            <svg viewBox="0 0 120 120" className="seal" aria-hidden="true">
+              <defs>
+                <path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0" />
+              </defs>
+              <text fill="currentColor">
+                <textPath href="#ring" textLength="269">LINDA &amp; VINCE ✦ LINDA &amp; VINCE ✦ </textPath>
+              </text>
+              <path className="heart" d="M61 84C52 72 26 58 38 44Q48 34 60 54C71 27 93 39 83 58Q79 67 58 87" />
+            </svg>
           </div>
         </section>
 
@@ -99,6 +128,10 @@ export default function Home() {
               <p className="mt-4 max-w-[25ch] text-sm leading-relaxed text-muted">
                 Die Zeiten sind Beispiele und werden noch bestätigt.
               </p>
+              <div className="detail-pair" aria-hidden="true">
+                <Image src={ceremony} alt="" />
+                <Image src={dinner} alt="" />
+              </div>
             </div>
             <div className="space-y-9">
               {programme.map(({ day, events }) => (
@@ -127,17 +160,20 @@ export default function Home() {
           <div className="section-shell section-space">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
               <h2 id="party-title" className="section-title">Unser Hochzeitsteam</h2>
-              <p className="text-sm text-garden-muted">Beispielnamen und Kurztexte</p>
+              <p className="text-sm text-garden-muted">Beispielfotos, Namen und Kurztexte</p>
             </div>
             <div className="mt-9 grid gap-x-14 gap-y-8 sm:grid-cols-2 sm:mt-11">
               {weddingParty.map(({ role, people }) => (
                 <div key={role}>
                   <h3 className="section-label mb-4 text-garden-muted">{role}</h3>
                   <ul className="divide-y divide-ivory/20 border-y border-ivory/20">
-                    {people.map(({ name, introduction }) => (
-                      <li key={name} className="py-4 sm:py-5">
-                        <p className="font-display text-3xl leading-tight">{name}</p>
-                        <p className="mt-1 text-sm leading-relaxed text-garden-muted">{introduction}</p>
+                    {people.map(({ name, photo, introduction }) => (
+                      <li key={name} className="flex items-center gap-5 py-4 sm:py-5">
+                        <Image className="portrait" src={photo} alt="" />
+                        <div>
+                          <p className="font-display text-3xl leading-tight">{name}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-garden-muted">{introduction}</p>
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -154,11 +190,12 @@ export default function Home() {
               <p className="mt-4 max-w-[28ch] leading-relaxed text-muted">
                 Sagt uns, ob ihr dabei seid, wer mitkommt und ob ihr Essenswünsche habt.
               </p>
+              <Image className="dance" src={dance} alt="" />
             </div>
             <RsvpForm endpoint={rsvpEndpoint} />
           </div>
         </section>
-      </main>
+      </Invitation>
 
       <footer className="border-t border-rule">
         <div className="page-shell flex flex-wrap items-center justify-between gap-4 py-6">
