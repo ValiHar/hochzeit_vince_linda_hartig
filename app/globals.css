@@ -1,1 +1,212 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--type-sans), sans-serif;
+  --font-display: var(--type-display), Georgia, serif;
+  --color-paper: #faf7ee;
+  --color-parchment: #f0ede2;
+  --color-ivory: #faf5e8;
+  --color-ink: #26372a;
+  --color-muted: #565e50;
+  --color-garden: #304337;
+  --color-garden-muted: #e0dfd0;
+  --color-rust: #934631;
+  --color-rule: #d7d1c0;
+  --color-field: #fffdf6;
+  --color-field-border: #938977;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 1.25rem;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.page-shell,
+.section-shell {
+  width: min(100% - 2 * clamp(1.25rem, 4.5vw, 4.5rem), 82rem);
+  margin-inline: auto;
+}
+
+.section-shell {
+  max-width: 69rem;
+}
+
+.section-space {
+  padding-block: clamp(3.75rem, 7vw, 7rem);
+}
+
+.split-section {
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+}
+
+@media (min-width: 880px) {
+  .split-section {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+  }
+}
+
+.skip-link {
+  @apply absolute top-3 left-4 z-10 -translate-y-24 rounded-sm bg-paper px-4 py-2 text-sm font-medium focus:translate-y-0;
+}
+
+.wordmark {
+  @apply font-display text-[1.65rem] leading-none;
+}
+
+.wordmark em {
+  @apply text-rust;
+}
+
+.nav-link {
+  @apply inline-flex min-h-10 items-center underline-offset-4 hover:underline;
+}
+
+.button-primary,
+.button-outline {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-center text-sm font-semibold;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.button-primary {
+  @apply border-rust bg-rust text-field hover:border-ink hover:bg-ink;
+}
+
+.button-outline {
+  @apply border-ink/35 text-ink hover:border-ink hover:bg-ink hover:text-paper;
+}
+
+.nav-response {
+  @apply min-h-10 px-3 text-xs sm:px-5 sm:text-sm;
+}
+
+.text-action {
+  @apply inline-flex min-h-9 items-center gap-1.5 font-medium text-sm underline decoration-rust/45 underline-offset-4 hover:text-rust hover:decoration-rust;
+}
+
+.hero {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(2rem, 4.2vw, 5rem);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.hero-copy {
+  align-self: center;
+}
+
+.hero-title {
+  margin-block: 1.2rem 1.65rem;
+  font-size: clamp(4.6rem, 11vw, 7.3rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+}
+
+.hero-title em {
+  font-size: 0.79em;
+  letter-spacing: -0.07em;
+}
+
+.hero-photo {
+  aspect-ratio: 1.12;
+}
+
+@media (min-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    padding-block-start: clamp(1.75rem, 3.2vw, 3rem);
+  }
+
+  .hero-copy {
+    padding-inline-start: clamp(0rem, 3.1vw, 3.1rem);
+  }
+
+  .hero-title {
+    font-size: clamp(4.75rem, 9.3vw, 9.3rem);
+  }
+
+  .hero-photo {
+    min-height: 29rem;
+  }
+}
+
+.section-label {
+  @apply text-[0.7rem] leading-relaxed font-semibold tracking-[0.17em] uppercase;
+}
+
+.section-title {
+  @apply font-display;
+  font-size: clamp(3rem, 5.3vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.falling-leaf {
+  position: absolute;
+  border-radius: 0 70% 0 70%;
+  background-image: linear-gradient(138deg, #fff4 0 35%, transparent 65%);
+  box-shadow: inset 0 0 2px #271f2b40;
+  opacity: 0;
+}
+
+.falling-leaf::after {
+  position: absolute;
+  inset: 14% 48%;
+  background: #4a503d80;
+  border-radius: 100%;
+  transform: rotate(-31deg);
+  content: "";
+}
+
+.response-card {
+  @apply min-w-0 border border-rule bg-field p-5 sm:p-8;
+}
+
+.attendance-choice {
+  @apply flex min-h-11 cursor-pointer items-center gap-2.5 rounded-sm border border-field-border px-3 py-2 text-sm hover:border-ink;
+}
+
+.attendance-choice:has(:checked) {
+  @apply border-rust bg-parchment;
+}
+
+.attendance-choice input {
+  @apply size-4 shrink-0 accent-rust;
+}
+
+.guest-fields {
+  @apply min-w-0 rounded-sm border border-rule px-3.5 pt-1.5 pb-3.5;
+}
+
+.guest-fields legend {
+  @apply px-1;
+}
+
+.field-label {
+  @apply block text-sm font-medium;
+}
+
+.field-label input,
+.field-label select {
+  @apply mt-1.5 block min-h-11 w-full min-w-0 rounded-sm border border-field-border bg-field px-3 py-2 font-sans text-base font-normal text-ink;
+}
+
+.field-label input::placeholder {
+  @apply text-muted;
+}
