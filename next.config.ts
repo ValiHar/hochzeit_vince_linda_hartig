@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   basePath: process.env.PAGES_BASE_PATH ?? "",
   trailingSlash: true,
   images: { unoptimized: true },
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
