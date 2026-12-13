@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    agentUpgrade: false,
+    // Keep the static invitation styled even while Pages is serving assets slowly.
+    inlineCss: true,
+  },
 };
 
 export default nextConfig;
